@@ -5,17 +5,12 @@ import logging
 from pg_essays_agent.application import (
     create_ingestion_pipeline,
     create_retrieval_pipeline,
+    create_rag_pipeline,
 )
 
 from pathlib import Path
 
 from pg_essays_agent.evaluation.candidates import collect_candidates
-
-from pg_essays_agent.application import (
-    create_ingestion_pipeline,
-    create_retrieval_pipeline,
-    create_rag_pipeline,
-)
 
 logger = logging.getLogger(__name__)
 
