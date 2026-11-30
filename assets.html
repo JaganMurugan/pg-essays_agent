@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A visual guide to how the PG Essays Agent repository fits together.">
+  <title>PG Essays Agent · Project Map</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202b31;
+      --muted: #65747a;
+      --paper: #f6f7f2;
+      --card: #fffefa;
+      --line: #dce3dd;
+      --green: #28765d;
+      --green-pale: #e4f1e8;
+      --blue: #386c85;
+      --blue-pale: #e8f1f5;
+      --gold: #a36c23;
+      --gold-pale: #f8efdc;
+      --purple: #705c91;
+      --purple-pale: #eeeaf5;
+      --shadow: 0 16px 40px rgba(34, 49, 45, .07);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 90% 0%, #e5efe5 0, transparent 38%), var(--paper);
+      color: var(--ink);
+      font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--green); }
+    .wrap { width: min(1100px, calc(100% - 36px)); margin: 0 auto; padding: 54px 0 70px; }
+    .eyebrow { color: var(--green); font-size: .76rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { max-width: 720px; margin: 10px 0 12px; font: 500 clamp(2.4rem, 6vw, 4.5rem)/1.02 Georgia, serif; letter-spacing: -.045em; }
+    .intro { max-width: 650px; color: var(--muted); font-size: 1.08rem; }
+    .hero { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 34px; }
+    .hero-note { flex: 0 0 225px; padding: 15px 17px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,254,250,.7); color: var(--muted); font-size: .88rem; }
+    .hero-note strong { display: block; color: var(--ink); font-size: 1rem; }
+    .section-title { display: flex; align-items: center; gap: 12px; margin: 36px 0 14px; font: 500 1.5rem Georgia, serif; }
+    .section-title:after { height: 1px; flex: 1; background: var(--line); content: ""; }
+    .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; position: relative; }
+    .step { position: relative; min-height: 176px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+    .step:not(:last-child):after { position: absolute; top: 31px; right: -16px; z-index: 2; width: 19px; height: 19px; border-top: 2px solid #9aaca1; border-right: 2px solid #9aaca1; content: ""; transform: rotate(45deg) scale(.65); }
+    .num { display: grid; width: 28px; height: 28px; margin-bottom: 15px; place-items: center; border-radius: 50%; background: var(--green-pale); color: var(--green); font-size: .8rem; font-weight: 800; }
+    .step h3, .card h3 { margin: 0 0 7px; font-size: 1rem; }
+    .step p, .card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .step code, code { color: #43554d; font-size: .83em; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+    .card.wide { grid-column: span 2; }
+    .tag { display: inline-block; margin-bottom: 11px; padding: 4px 9px; border-radius: 999px; background: var(--green-pale); color: var(--green); font-size: .72rem; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+    .tag.blue { background: var(--blue-pale); color: var(--blue); }
+    .tag.gold { background: var(--gold-pale); color: var(--gold); }
+    .tag.purple { background: var(--purple-pale); color: var(--purple); }
+    .files { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
+    .files a { padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: #fafbf8; color: #45564e; font: .75rem ui-monospace, SFMono-Regular, Menlo, monospace; text-decoration: none; }
+    .files a:hover { border-color: #9dbbaa; background: var(--green-pale); }
+    .branches { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .branch { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,254,250,.72); }
+    .branch h3 { margin: 0 0 8px; font: 500 1.25rem Georgia, serif; }
+    .branch p { color: var(--muted); font-size: .92rem; }
+    .mini-flow { margin-top: 13px; color: #485b52; font-size: .85rem; font-weight: 650; }
+    .mini-flow span { color: #99a89e; padding: 0 4px; }
+    .footer { margin-top: 34px; padding-top: 17px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+    @media (max-width: 850px) {
+      .flow { grid-template-columns: repeat(2, 1fr); }
+      .step:not(:last-child):after { display: none; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .hero { align-items: start; flex-direction: column; }
+      .hero-note { flex-basis: auto; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 24px, 1100px); padding-top: 34px; }
+      .flow, .grid, .branches { grid-template-columns: 1fr; }
+      .card.wide { grid-column: auto; }
+      .step { min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">Repository field guide</div>
+        <h1>How the pieces<br>work together</h1>
+        <p class="intro">PG Essays Agent turns a collection of essays into searchable knowledge, then uses the most relevant passages to answer questions.</p>
+      </div>
+      <aside class="hero-note"><strong>One app, two journeys</strong>Ingest essays once. Ask questions whenever you need them.</aside>
+    </header>
+
+    <h2 class="section-title">The big picture</h2>
+    <section class="flow" aria-label="Project workflow">
+      <article class="step"><div class="num">1</div><h3>Load essays</h3><p>Read source documents and expose them in a common format.</p></article>
+      <article class="step"><div class="num">2</div><h3>Make chunks</h3><p>Split long essays into smaller passages with useful metadata.</p></article>
+      <article class="step"><div class="num">3</div><h3>Embed text</h3><p>Turn each passage into a numeric vector that captures meaning.</p></article>
+      <article class="step"><div class="num">4</div><h3>Store &amp; find</h3><p>Save vectors, then search for passages close to a question.</p></article>
+      <article class="step"><div class="num">5</div><h3>Generate answer</h3><p>Give retrieved passages to a language model as answer context.</p></article>
+    </section>
+
+    <h2 class="section-title">Two paths through the app</h2>
+    <section class="branches">
+      <article class="branch">
+        <span class="tag">Build the knowledge base</span>
+        <h3>Ingestion path</h3>
+        <p>The ingestion pipeline loads essay records, chunks them, embeds each batch and upserts vectors into the vector store. A checkpoint records completed chunks so a run can resume.</p>
+        <div class="mini-flow">Loader <span>→</span> Chunker <span>→</span> Embedder <span>→</span> Vector store</div>
+        <div class="files">
+          <a href="src/pg_essays_agent/pipeline/ingestion.py">pipeline/ingestion.py</a>
+          <a href="src/pg_essays_agent/loaders/huggingface.py">loaders/huggingface.py</a>
+          <a href="src/pg_essays_agent/chunking/chunker.py">chunking/chunker.py</a>
+          <a href="src/pg_essays_agent/checkpoint/manager.py">checkpoint/manager.py</a>
+        </div>
+      </article>
+      <article class="branch">
+        <span class="tag blue">Answer a question</span>
+        <h3>Retrieval + generation</h3>
+        <p>The retrieval pipeline embeds the question and searches for similar essay chunks. The RAG pipeline passes those results and the question to the answer generator.</p>
+        <div class="mini-flow">Question <span>→</span> Search <span>→</span> Context <span>→</span> Answer</div>
+        <div class="files">
+          <a href="src/pg_essays_agent/pipeline/rag.py">pipeline/rag.py</a>
+          <a href="src/pg_essays_agent/retrieval/pipeline.py">retrieval/pipeline.py</a>
+          <a href="src/pg_essays_agent/generation/gemini.py">generation/gemini.py</a>
+        </div>
+      </article>
+    </section>
+
+    <h2 class="section-title">Where responsibilities live</h2>
+    <section class="grid">
+      <article class="card"><span class="tag gold">Entry &amp; wiring</span><h3>CLI and application</h3><p>The CLI accepts commands; the application module loads settings and assembles the pipelines and their dependencies.</p><div class="files"><a href="src/pg_essays_agent/cli.py">cli.py</a><a href="src/pg_essays_agent/application.py">application.py</a></div></article>
+      <article class="card"><span class="tag">Pluggable providers</span><h3>Factories</h3><p>Factories choose the configured embedding, vector database and generation implementations.</p><div class="files"><a href="src/pg_essays_agent/embeddings/factory.py">embeddings/factory.py</a><a href="src/pg_essays_agent/vectorstores/factory.py">vectorstores/factory.py</a><a href="src/pg_essays_agent/generation/factory.py">generation/factory.py</a></div></article>
+      <article class="card"><span class="tag blue">Shared contracts</span><h3>Models and interfaces</h3><p>Data models describe essays, chunks and results; base interfaces define what providers must do.</p><div class="files"><a href="src/pg_essays_agent/models.py">models.py</a><a href="src/pg_essays_agent/embeddings/base.py">embeddings/base.py</a><a href="src/pg_essays_agent/vectorstores/base.py">vectorstores/base.py</a></div></article>
+      <article class="card"><span class="tag purple">Configuration</span><h3>Settings &amp; errors</h3><p>Settings control providers and model choices. Shared exceptions make failures easier to handle consistently.</p><div class="files"><a href="src/pg_essays_agent/config.py">config.py</a><a href="src/pg_essays_agent/exceptions.py">exceptions.py</a><a href=".env.example">.env.example</a></div></article>
+      <article class="card wide"><span class="tag gold">Quality &amp; operations</span><h3>Evaluation, retries and tests</h3><p>Evaluation code measures retrieval quality, retry helpers handle transient service failures, and tests exercise the pieces without relying on live services.</p><div class="files"><a href="src/pg_essays_agent/evaluation/">evaluation/</a><a href="src/pg_essays_agent/utils/retry.py">utils/retry.py</a><a href="tests/">tests/</a></div></article>
+    </section>
+
+    <footer class="footer">Start at <a href="src/pg_essays_agent/cli.py">cli.py</a> to see available commands, or <a href="src/pg_essays_agent/application.py">application.py</a> to see how the main components are connected.</footer>
+  </main>
+</body>
+</html>
